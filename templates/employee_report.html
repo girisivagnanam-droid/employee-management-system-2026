@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Employee Report</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <h1>Employee Management System</h1>
+
+    <div class="page-container">
+      <h2>Employee Report</h2>
+
+      <h3>Overall Employee Statistics</h3>
+
+      <div class="dashboard-container">
+        <div class="dashboard-card">
+          <h3>Total Employees</h3>
+          <p>{{ report[0] or 0 }}</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Permanent Employees</h3>
+          <p>{{ report[1] or 0 }}</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Contract Employees</h3>
+          <p>{{ report[2] or 0 }}</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Average Basic Salary</h3>
+          <p>₹{{ "%.2f"|format(report[3] or 0) }}</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Highest Basic Salary</h3>
+          <p>₹{{ "%.2f"|format(report[4] or 0) }}</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Lowest Basic Salary</h3>
+          <p>₹{{ "%.2f"|format(report[5] or 0) }}</p>
+        </div>
+
+        <div class="dashboard-card">
+          <h3>Total Salary Expense</h3>
+          <p>₹{{ "%.2f"|format(report[6] or 0) }}</p>
+        </div>
+      </div>
+
+      <h3>Department-wise Report</h3>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Department</th>
+              <th>Employee Count</th>
+              <th>Average Salary</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for department in department_report %}
+            <tr>
+              <td>{{ department[0] }}</td>
+              <td>{{ department[1] }}</td>
+              <td>₹{{ "%.2f"|format(department[2] or 0) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <a href="{{ url_for('home') }}">Back to Dashboard</a>
+    </div>
+  </body>
+</html>

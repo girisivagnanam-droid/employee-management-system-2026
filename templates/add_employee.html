@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Add Employee</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h1>Employee Management System</h1>
+
+    <form method="POST">
+      <h2>Add New Employee</h2>
+
+      <label>Employee ID</label>
+      <input type="number" name="emp_id" required />
+
+      <label>Name</label>
+      <input type="text" name="name" required />
+
+      <label>Age</label>
+      <input type="number" name="age" required />
+
+      <label>Department</label>
+      <input type="text" name="department" required />
+
+      <label>Employee Type</label>
+      <select name="emp_type" required>
+        <option value="">Select Type</option>
+        <option value="Permanent">Permanent</option>
+        <option value="Contract">Contract</option>
+      </select>
+
+      <label>Basic Salary</label>
+      <input type="number" name="salary" step="0.01" required />
+
+      <label>Bonus</label>
+      <input type="number" name="bonus" step="0.01" value="0" />
+
+      <label>Deduction</label>
+      <input type="number" name="deduction" step="0.01" value="0" />
+
+      <button type="submit">Add Employee</button>
+
+      <a href="{{ url_for('home') }}">Back to Dashboard</a>
+    </form>
+  </body>
+</html>

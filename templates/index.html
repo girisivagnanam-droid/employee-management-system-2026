@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Employee Management System</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h1>Employee Management System</h1>
+    <h2>Dashboard</h2>
+
+    <!-- Navigation -->
+    <div class="navigation">
+      <a href="{{ url_for('add_employee') }}">Add Employee</a>
+      <a href="{{ url_for('view_employees') }}">View Employees</a>
+      <a href="{{ url_for('search_employee') }}">Search Employee</a>
+      <a href="{{ url_for('update_salary') }}">Update Salary</a>
+      <a href="{{ url_for('delete_employee') }}">Delete Employee</a>
+      <a href="{{ url_for('employee_report') }}">Employee Report</a>
+    </div>
+
+    <!-- Dashboard Statistics -->
+    <h2>Employee Statistics</h2>
+
+    <div class="dashboard-container">
+      <div class="dashboard-card">
+        <h3>Total Employees</h3>
+        <p>{{ report[0] or 0 }}</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Permanent Employees</h3>
+        <p>{{ report[1] or 0 }}</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Contract Employees</h3>
+        <p>{{ report[2] or 0 }}</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Average Basic Salary</h3>
+        <p>₹{{ "%.2f"|format(report[3] or 0) }}</p>
+      </div>
+    </div>
+
+    <!-- Department Report -->
+    <h2>Department-wise Report</h2>
+
+    <table>
+      <tr>
+        <th>Department</th>
+        <th>Employee Count</th>
+        <th>Average Salary</th>
+      </tr>
+
+      {% for department in department_report %}
+      <tr>
+        <td>{{ department[0] }}</td>
+        <td>{{ department[1] }}</td>
+        <td>₹{{ "%.2f"|format(department[2] or 0) }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>
